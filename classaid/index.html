@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>ClassAid Ultra</title>
+  <meta name="description" content="ClassAid Ultra — complete offline-first study suite for students: classes, assignments, calendar, flashcards, notes, timers, goals, planner, and more."/>
+  <meta name="theme-color" content="#0b0f19"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="assets/icon-192.png"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="brand" role="img" aria-label="ClassAid Ultra">
+      <img src="assets/favicon.svg" class="logo" alt="" width="24" height="24"/>
+      <h1>ClassAid Ultra</h1>
+    </div>
+    <nav class="tabs" aria-label="Primary">
+      <button class="tab" data-tab="dashboard" aria-selected="true">Dashboard</button>
+      <button class="tab" data-tab="classes">Classes</button>
+      <button class="tab" data-tab="assignments">Assignments</button>
+      <button class="tab" data-tab="calendar">Calendar</button>
+      <button class="tab" data-tab="flashcards">Flashcards</button>
+      <button class="tab" data-tab="notes">Notes</button>
+      <button class="tab" data-tab="timer">Timer</button>
+      <button class="tab" data-tab="goals">Goals</button>
+      <button class="tab" data-tab="planner">Planner</button>
+      <button class="tab" data-tab="resources">Resources</button>
+      <button class="tab" data-tab="upgrade">Upgrade</button>
+      <button class="tab" data-tab="auth">Account</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="foot">
+    <div>
+      v1.0 • Offline-ready • 
+      <a href="#" id="exportDataLink">Export</a> • 
+      <label class="import-label">Import<input id="importDataInput" type="file" accept="application/json" hidden/></label> •
+      <span class="small">Shortcuts: <span class="kbd">G</span> go-to, <span class="kbd">/</span> search, <span class="kbd">N</span> new</span> •
+      <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
